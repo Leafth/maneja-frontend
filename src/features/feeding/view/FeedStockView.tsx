@@ -14,7 +14,7 @@ import colors from '@/styles/colors';
 
 import { FeedStockCard } from '../components/FeedStockCard';
 import { useFeedStockViewModel } from '../viewmodels/use-feed-stock-view-model';
-import FeedPlanningSection from './FeedPlanningSection';
+import FeedOverviewSection from './FeedOverviewSection';
 
 export default function FeedStockView() {
   const {
@@ -24,16 +24,15 @@ export default function FeedStockView() {
     isLoading,
     isError,
     retry,
-    isOnline,
     openType,
     createType,
   } = useFeedStockViewModel();
 
   return (
-    <View className='flex-1 bg-white'>
-      <HeaderPrimary isOnline={isOnline} />
+    <View className='flex-1 bg-forestGreen-300'>
+      <HeaderPrimary />
 
-      <View className='flex-1 rounded-t-2xl bg-white px-5 pt-3'>
+      <View className='flex-1 overflow-hidden rounded-t-3xl bg-white px-5 pt-3'>
         <AppText size='lg' weight='medium' className='uppercase'>
           ALIMENTAÇÃO
         </AppText>
@@ -59,21 +58,21 @@ export default function FeedStockView() {
           </Pressable>
 
           <Pressable
-            onPress={() => setSection('planning')}
+            onPress={() => setSection('overview')}
             className={`h-14 flex-1 items-center justify-center rounded-lg ${
-              section === 'planning' ? 'bg-forestGreen-400' : ''
+              section === 'overview' ? 'bg-forestGreen-400' : ''
             }`}
             accessibilityRole='tab'
             accessibilityState={{
-              selected: section === 'planning',
+              selected: section === 'overview',
             }}
           >
             <AppText
               size='sm'
-              weight={section === 'planning' ? 'medium' : 'regular'}
-              color={section === 'planning' ? 'white' : 'muted'}
+              weight={section === 'overview' ? 'medium' : 'regular'}
+              color={section === 'overview' ? 'white' : 'muted'}
             >
-              Planejamento
+              Visão geral
             </AppText>
           </Pressable>
         </View>
@@ -104,6 +103,10 @@ export default function FeedStockView() {
                     key={type.id}
                     name={type.name}
                     availableLabel={type.availableLabel}
+                    dailyRequiredLabel={type.dailyRequiredLabel}
+                    projectedStockScaled={type.projectedStockScaled}
+                    daysRemaining={type.daysRemaining}
+                    alertLevel={type.alertLevel}
                     onPress={() => openType(type.id)}
                   />
                 ))}
@@ -127,7 +130,7 @@ export default function FeedStockView() {
             </TouchableOpacity>
           </>
         ) : (
-          <FeedPlanningSection />
+          <FeedOverviewSection />
         )}
       </View>
     </View>
